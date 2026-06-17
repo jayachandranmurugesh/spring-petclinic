@@ -35,6 +35,7 @@ jobs:
           path: target/site/jacoco/
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@0.31.0
+        if: always()
         with:
           scan-type: 'fs'
           scan-ref: '.'

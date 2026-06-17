@@ -162,8 +162,8 @@ class PetController {
 			return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 		}
 
-		log.info("Pet updated: id={}, name='{}', ownerId={}", pet.getId(), pet.getName(), owner.getId());
 		updatePetDetails(owner, pet);
+		log.info("Pet updated: id={}, name='{}', ownerId={}", pet.getId(), pet.getName(), owner.getId());
 		redirectAttributes.addFlashAttribute("message", "Pet details has been edited");
 		return "redirect:/owners/{ownerId}";
 	}
