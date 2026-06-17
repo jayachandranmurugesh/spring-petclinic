@@ -1,0 +1,15 @@
+# Prompt Tracker — spring-petclinic
+
+Format: [DATE] [STATUS] Prompt → Outcome
+
+---
+
+[2026-06-17] [DONE] /init
+→ Created CLAUDE.md with build commands, test commands, database profile docs,
+  domain model architecture, repository/caching design, validation rules,
+  Thymeleaf view layout, GraalVM hints, and i18n sync test notes.
+
+[2026-06-17] [DONE] fix the maven dependencies in the project, along with create tracker for the prompts in the prompt.txt
+→ Audited Maven dependencies: validate, compile, and all tests pass cleanly (H2 profile).
+  No dependency issues found (Spring Boot 4.0.3, Spring 7.0.5, Hibernate 7.2.4.Final).
+→ Created this prompt tracker file.

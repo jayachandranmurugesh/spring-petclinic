@@ -20,6 +20,8 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.Optional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.util.Assert;
@@ -46,6 +48,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 @RequestMapping("/owners/{ownerId}")
 class PetController {
+
+	private static final Logger log = LoggerFactory.getLogger(PetController.class);
 
 	private static final String VIEWS_PETS_CREATE_OR_UPDATE_FORM = "pets/createOrUpdatePetForm";
 
@@ -108,11 +112,13 @@ class PetController {
 			RedirectAttributes redirectAttributes) {
 
 		if (StringUtils.hasText(pet.getName()) && pet.isNew() && owner.getPet(pet.getName(), true) != null) {
+			log.warn("Duplicate pet name '{}' for owner id={}", pet.getName(), owner.getId());
 			result.rejectValue("name", "duplicate", "already exists");
 		}
 
 		LocalDate currentDate = LocalDate.now();
 		if (pet.getBirthDate() != null && pet.getBirthDate().isAfter(currentDate)) {
+			log.warn("Pet birth date {} is in the future for owner id={}", pet.getBirthDate(), owner.getId());
 			result.rejectValue("birthDate", "typeMismatch.birthDate");
 		}
 
@@ -122,6 +128,8 @@ class PetController {
 
 		owner.addPet(pet);
 		this.owners.save(owner);
+		log.info("Pet added: name='{}', type={}, ownerId={}", pet.getName(),
+				pet.getType() != null ? pet.getType().getName() : "none", owner.getId());
 		redirectAttributes.addFlashAttribute("message", "New Pet has been Added");
 		return "redirect:/owners/{ownerId}";
 	}
@@ -154,6 +162,7 @@ class PetController {
 			return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 		}
 
+		log.info("Pet updated: id={}, name='{}', ownerId={}", pet.getId(), pet.getName(), owner.getId());
 		updatePetDetails(owner, pet);
 		redirectAttributes.addFlashAttribute("message", "Pet details has been edited");
 		return "redirect:/owners/{ownerId}";
